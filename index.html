@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Board - Sticky Notes</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Kalam:wght@400;700&family=Lobster&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        
+        <!-- LEFT SIDEBAR: Organize & Set -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="brand-title">Task Board</h1>
+                <p>Pin it. Drag it. Complete it.</p>
+            </div>
+
+            <form id="task-form" class="minimal-form">
+                <div class="form-group">
+                    <label for="task-input">Task Title</label>
+                    <input type="text" id="task-input" placeholder="What needs to be done?" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="task-desc">Description (Optional)</label>
+                    <textarea id="task-desc" placeholder="Details about this task..." rows="3"></textarea>
+                </div>
+                
+
+
+                <div class="form-group">
+                    <label>Priority</label>
+                    <div class="segmented-control">
+                        <input type="radio" name="priority" id="priority-low" value="low">
+                        <label for="priority-low">Low</label>
+                        
+                        <input type="radio" name="priority" id="priority-mid" value="mid" checked>
+                        <label for="priority-mid">Mid</label>
+                        
+                        <input type="radio" name="priority" id="priority-high" value="high">
+                        <label for="priority-high">High</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Color</label>
+                    <div class="color-picker">
+                        <input type="radio" name="color" id="col-yellow" value="yellow" checked>
+                        <label for="col-yellow" class="swatch yellow"></label>
+                        
+                        <input type="radio" name="color" id="col-blue" value="blue">
+                        <label for="col-blue" class="swatch blue"></label>
+                        
+                        <input type="radio" name="color" id="col-pink" value="pink">
+                        <label for="col-pink" class="swatch pink"></label>
+                        
+                        <input type="radio" name="color" id="col-green" value="green">
+                        <label for="col-green" class="swatch green"></label>
+                        
+                        <input type="radio" name="color" id="col-purple" value="purple">
+                        <label for="col-purple" class="swatch purple"></label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn"><i class="fa-solid fa-thumbtack"></i> Pin Task</button>
+            </form>
+            
+            <div class="sidebar-footer">
+                <p id="task-stats">0 tasks pinned</p>
+                <div class="creator-mark">
+                    <div><span>by</span> designs.bhupesh</div>
+                    <div class="social-links">
+                        <a href="https://x.com/designsbhupesh" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://www.linkedin.com/in/bhupesh-parmar-18085a204/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/designs.bhupesh/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT MAIN CONTENT: Board -->
+        <main class="main-content">
+            <header class="view-header">
+                <div class="view-toggles">
+                    <button id="toggle-board" class="toggle-btn active"><i class="fa-solid fa-shapes"></i> Board View</button>
+                    <button id="toggle-list" class="toggle-btn"><i class="fa-solid fa-list"></i> List View</button>
+                </div>
+            </header>
+
+            <div class="view-container">
+                <!-- Board View (Sticky Notes) -->
+                <div id="board-view" class="view-panel active">
+                    <div id="sticky-board">
+                        <!-- Notes will be injected here -->
+                    </div>
+                    <!-- Drag to Delete Bin (Custom SVG with Lid) -->
+                    <div id="trash-bin" class="trash-bin">
+                        <span class="trash-text">Drag to remove</span>
+                        <div class="trash-icon-wrap">
+                            <svg class="trash-svg" viewBox="0 0 100 120" width="34" height="34">
+                                <!-- Lid mapped for javascript rotation -->
+                                <g id="trash-lid" class="trash-lid">
+                                    <path d="M 10 25 L 90 25 M 35 25 L 35 15 L 65 15 L 65 25" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <!-- Base container -->
+                                <path d="M 20 30 L 80 30 L 70 110 L 30 110 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+                                <line x1="40" y1="50" x2="40" y2="90" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="60" y1="50" x2="60" y2="90" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- List View (Normal) -->
+                <div id="list-view" class="view hidden">
+                <p class="list-instructions">Drag items to reorder them</p>
+                <div class="list-section-header" id="todo-section-header" style="display: none;">
+                    <i class="fa-solid fa-list-ul"></i> To Do (<span id="todo-count">0</span>)
+                </div>
+                <div class="task-list" id="task-list">
+                    <!-- List items will be injected here -->
+                </div>
+                
+                <div class="completed-section" id="completed-section" style="display: none;">
+                    <button class="toggle-completed-btn" id="toggle-completed-btn">
+                        <i class="fa-solid fa-chevron-down"></i> Completed (<span id="completed-count">0</span>)
+                    </button>
+                    <div class="task-list" id="completed-list">
+                        <!-- Completed items injected here -->
+                    </div>
+                </div>
+            </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for viewing Task Details -->
+    <div id="task-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <span id="modal-priority" class="modal-badge"></span>
+                <span id="modal-color" class="color-dot"></span>
+                <span id="modal-status-badge" class="modal-badge badge-done hidden"><i class="fa-solid fa-check"></i> Completed</span>
+            </div>
+            <h2 id="modal-title"></h2>
+            
+            <div class="modal-desc-box">
+                <p id="modal-desc"></p>
+            </div>
+            
+            <!-- Modal Actions -->
+            <div class="modal-actions">
+                <button id="modal-btn-done" class="btn success"><i class="fa-solid fa-check"></i> <span>Mark Done</span></button>
+                <button id="modal-btn-cal" class="btn secondary" title="Add to Calendar"><i class="fa-regular fa-calendar-plus"></i></button>
+                <button id="modal-btn-del" class="btn danger" title="Move to Bin"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Recycle Bin -->
+    <div id="bin-modal" class="modal">
+        <div class="modal-backdrop bin-backdrop"></div>
+        <div class="modal-content bin-content">
+            <button class="modal-close bin-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-recycle"></i> Recycle Bin</h2>
+            </div>
+            <p class="bin-subtitle">Recover tasks or permanently delete them.</p>
+            
+            <div id="bin-list" class="bin-list">
+                <!-- Deleted tasks go here -->
+            </div>
+            
+            <div class="modal-actions bin-actions">
+                <button id="bin-empty-btn" class="btn danger"><i class="fa-solid fa-xmark"></i> Empty Bin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
