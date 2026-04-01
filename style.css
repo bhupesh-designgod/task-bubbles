@@ -337,3 +337,97 @@ input[type="text"]:focus, textarea:focus { border-color: var(--primary); backgro
 .bin-item-title { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); text-decoration: line-through; }
 .bin-item-actions { display: flex; gap: 0.5rem; }
 .bin-actions { justify-content: flex-end; }
+
+/* ─── Mobile Sidebar Overlay ─────────────────────────────────── */
+.sidebar-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 99;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.sidebar-overlay.visible { opacity: 1; }
+
+/* Mobile trigger button — hidden on desktop */
+.mobile-menu-btn {
+    display: none;
+    align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    background: var(--primary); color: white;
+    border: none; border-radius: 8px;
+    font-size: 1rem; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    flex-shrink: 0;
+}
+.mobile-menu-btn:hover { background: var(--primary-hover); transform: rotate(90deg); }
+
+/* ─── Responsive Breakpoints ─────────────────────────────────── */
+@media (max-width: 768px) {
+
+    body { overflow: hidden; }
+
+    .app-layout { flex-direction: column; }
+
+    /* Sidebar becomes a slide-in drawer */
+    .sidebar {
+        position: fixed;
+        top: 0; left: 0;
+        height: 100%;
+        width: 300px;
+        max-width: 85vw;
+        transform: translateX(-110%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 100;
+        padding: 2rem 1.25rem;
+        overflow-y: auto;
+        box-shadow: 4px 0 30px rgba(0,0,0,0.15);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-overlay { display: block; }
+
+    /* Main content fills full screen */
+    .main-content { width: 100%; flex-grow: 1; }
+
+    /* Header: put toggles on left, + button on right */
+    .view-header {
+        padding: 0.85rem 1rem;
+        justify-content: space-between;
+        pointer-events: auto;
+    }
+    .view-toggles { pointer-events: auto; }
+    .mobile-menu-btn { display: flex; }
+
+    /* Toggle button text hidden on very small screens */
+    @media (max-width: 400px) {
+        .toggle-btn span, .toggle-btn { font-size: 0; gap: 0; padding: 0.5rem 0.9rem; }
+        .toggle-btn i { font-size: 1rem; }
+    }
+
+    /* Board view: make sticky notes scrollable instead of overflow hidden */
+    #sticky-board { overflow: auto; }
+
+    /* List view padding tightened */
+    #list-view { padding: 1rem 1rem 5rem 1rem; }
+    .task-list { max-width: 100%; }
+    .completed-section { max-width: 100%; }
+    .list-section-header { max-width: 100%; }
+
+    /* View container */
+    .view-container { top: 0; }
+
+    /* Modal full-width on mobile */
+    .modal-content {
+        max-width: 95vw;
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+
+    /* Trash bin repositioned slightly */
+    .trash-bin { bottom: 1rem; right: 1rem; }
+
+    /* Sticky notes slightly smaller */
+    .sticky-note { width: 160px; height: 160px; }
+    .note-title { font-size: 1.1rem; }
+}

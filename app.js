@@ -130,6 +130,31 @@ document.addEventListener('DOMContentLoaded', () => {
         updateStats();
     }
 
+    // --- Mobile Sidebar Drawer ---
+    const sidebar = document.querySelector('.sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+    function openSidebar() {
+        sidebar.classList.add('open');
+        sidebarOverlay.classList.add('visible');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('visible');
+        document.body.style.overflow = '';
+    }
+
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+        });
+    }
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener('click', closeSidebar);
+    }
+
     // --- Create Task ---
     form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -176,6 +201,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('priority-mid').checked = true;
         document.getElementById('col-yellow').checked = true;
         taskInput.focus();
+
+        // Auto-close sidebar on mobile after pinning
+        if (window.innerWidth <= 768) closeSidebar();
     });
 
     function saveTasks() {
